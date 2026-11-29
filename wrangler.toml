@@ -1,0 +1,13 @@
+# Cloudflare Worker that acts as the *scheduler* for WorldPulse AI (free plan: Cron Triggers are included).
+# It only calls the app's protected endpoint; no secrets live in source code.
+#   npx wrangler secret put CRON_SECRET
+#   npx wrangler deploy
+name = "worldpulse-scheduler"
+main = "workers/scheduler/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+SITE_URL = "https://your-app.example.com"   # <- set to your deployed app URL
+
+[triggers]
+crons = ["*/30 * * * *"]                     # every 30 minutes (conservative)

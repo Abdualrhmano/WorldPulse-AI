@@ -1,0 +1,16 @@
+# Free alternative scheduler (GitHub Actions is free for public repositories; check current limits for private ones).
+# Repository secrets required: SITE_URL (e.g. https://your-app.example.com), CRON_SECRET.
+name: collect-and-process
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a WorldPulse cycle
+        run: |
+          curl --fail --silent --show-error --max-time 280 -X POST \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.SITE_URL }}/api/cron/run"
